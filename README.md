@@ -26,8 +26,8 @@ cp .env.example .env             # root .env (server/.env also works and takes p
 npm run hash-password            # paste the output into MONITOR_ADMIN_PASSWORD_HASH
 # set MONITOR_ADMIN_USERNAME and MONITOR_SESSION_SECRET in .env
 
-npm run dev:server               # API + scheduler on http://localhost:8080 (SQLite in server/data/)
-npm run dev:web                  # dashboard on http://localhost:5180 (proxies /api to :8080)
+npm run dev:server               # API + scheduler on http://localhost:5099 (SQLite in server/data/)
+npm run dev:web                  # dashboard on http://localhost:5180 (proxies /api to :5099)
 ```
 
 With no provider credentials, only public, unauthenticated checks run (dashboard, phone server root, payment portal, TLS/DNS, PayFast host, Google discovery, BigDataCloud). Add credentials one provider at a time; see [docs/CONFIGURATION.md](docs/CONFIGURATION.md).

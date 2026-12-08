@@ -87,7 +87,7 @@ const pathOnly = z
 
 const schema = z.object({
     NODE_ENV: z.string().optional().default('development'),
-    PORT: int(8080, 1, 65535),
+    PORT: int(5099, 1, 65535),
     HOST: z.string().optional().default('0.0.0.0'),
     MONITOR_ROLE: z.enum(['all', 'api', 'worker']).optional().default('all'),
     MONITOR_INSTANCE_ID: str,

@@ -7,7 +7,7 @@ export default defineConfig({
     server: {
         port: 5180,
         proxy: {
-            '/api': { target: process.env.MONITOR_API_URL || 'http://localhost:8080', changeOrigin: false },
+            '/api': { target: process.env.MONITOR_API_URL || 'http://localhost:5099', changeOrigin: false },
         },
     },
     build: {

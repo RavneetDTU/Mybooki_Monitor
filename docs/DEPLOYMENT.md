@@ -7,13 +7,13 @@ Nothing in this repository deploys automatically. Review and approve before conn
 ```bash
 npm install
 cp server/.env.example server/.env     # then set admin username, password hash, session secret
-npm run dev:server                     # http://localhost:8080, SQLite at server/data/monitor.db
+npm run dev:server                     # http://localhost:5099, SQLite at server/data/monitor.db
 npm run dev:web                        # http://localhost:5180 with hot reload, proxies /api
 ```
 
 Point the web dev server at another API with `MONITOR_API_URL=http://host:port npm run dev:web`.
 
-To run the production build locally: `npm run build && npm start`, then open `http://localhost:8080`.
+To run the production build locally: `npm run build && npm start`, then open `http://localhost:5099`.
 
 Local runs execute real checks against the real MyBooki hosts and providers for whatever is configured. They are read-only, but keep production credentials out of local `.env` files unless you intend to test them.
 
@@ -39,10 +39,10 @@ Do not use a free instance: it spins down after 15 minutes without traffic, whic
 
 ```bash
 docker build -t mybooki-monitor .
-docker run --env-file server/.env -p 8080:8080 mybooki-monitor
+docker run --env-file server/.env -p 5099:5099 mybooki-monitor
 ```
 
-The image runs as the `node` user, binds `0.0.0.0:$PORT` (default 8080) and serves the dashboard. Set `DATABASE_URL` for persistent storage, or mount a volume at `/app/server/data` if you use SQLite.
+The image runs as the `node` user, binds `0.0.0.0:$PORT` (default 5099) and serves the dashboard. Set `DATABASE_URL` for persistent storage, or mount a volume at `/app/server/data` if you use SQLite.
 
 ## Scaling and roles
 

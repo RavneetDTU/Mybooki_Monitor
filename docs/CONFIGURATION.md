@@ -9,7 +9,7 @@ Missing values never stop the app. A check whose variables are missing shows **N
 | Variable | Default | Notes |
 | --- | --- | --- |
 | `NODE_ENV` | `development` | `production` requires `MONITOR_SESSION_SECRET` and enables secure cookies. |
-| `PORT`, `HOST` | `8080`, `0.0.0.0` | Render sets `PORT`. |
+| `PORT`, `HOST` | `5099`, `0.0.0.0` | Render sets `PORT`. |
 | `MONITOR_ROLE` | `all` | `all` = API, dashboard and scheduler; `api` = no scheduler; `worker` = scheduler only. |
 | `MONITOR_INSTANCE_ID` | hostname-pid | Name used for the scheduler lease. |
 | `MONITOR_MAX_CONCURRENCY` | `6` | Checks running at the same time (1–32). |
