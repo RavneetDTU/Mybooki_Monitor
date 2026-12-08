@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/data
+**/.env
+**/.env.*
+!**/.env.example
+**/*.db*
+**/*.log
+**/coverage
+**/firebase-service-account*.json
+.git
+.DS_Store

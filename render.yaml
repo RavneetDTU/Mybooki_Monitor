@@ -1,0 +1,43 @@
+# Render Blueprint for MyBooki Monitor. Not applied automatically; review
+# before connecting the repository. Free instances spin down after 15 minutes
+# idle, which stops the scheduler, so the web service uses a paid plan.
+databases:
+  - name: mybooki-monitor-db
+    plan: basic-256mb
+    region: frankfurt
+    databaseName: mybooki_monitor
+    user: mybooki_monitor
+
+services:
+  - type: web
+    name: mybooki-monitor
+    runtime: node
+    region: frankfurt
+    plan: starter
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health/ready
+    autoDeployTrigger: off
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONITOR_ROLE
+        value: all
+      - key: MONITOR_TRUST_PROXY
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mybooki-monitor-db
+          property: connectionString
+      - key: MONITOR_SESSION_SECRET
+        generateValue: true
+      - key: MONITOR_ADMIN_USERNAME
+        sync: false
+      - key: MONITOR_ADMIN_PASSWORD_HASH
+        sync: false
+      - key: MONITOR_STATUS_TOKEN
+        generateValue: true
+      - key: MONITOR_PUBLIC_URL
+        sync: false
+      # Provider credentials, test targets and alert channels are added in the
+      # Dashboard as needed; see server/.env.example and docs/CONFIGURATION.md.
